@@ -1,0 +1,97 @@
+# ── Python ────────────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+*.egg
+.eggs/
+
+# Virtual environments
+backend/.venv/
+.venv/
+venv/
+env/
+
+# ── Node / Frontend ───────────────────────────────────────────────────────────
+node_modules/
+/dist/
+/.vite/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# ── Secrets & Environment ─────────────────────────────────────────────────────
+.env
+.env.*
+!.env.example
+!backend/.env.example
+keys.txt
+
+# ── Local Databases, Vector Stores & Logs ─────────────────────────────────────
+*.db
+*.sqlite
+*.sqlite3
+backend/cyberai.db
+backend/chroma_db/
+backend/chroma_db_backup/
+backend/analyst_chroma_db/
+backend/analyst_chroma_db_backup/
+*.log
+backend/debug_agent.txt
+backend/crash_log.txt
+backend/import_time.txt
+backend/log.txt
+
+# ── Large ML Weights, Datasets & Raw Inference Dumps ──────────────────────────
+# Excluded from Git; downloaded via scripts/download_assets.py or Hugging Face
+*.h5
+*.keras
+*.pkl
+*.joblib
+*.npy
+*.parquet
+*.pt
+*.bin
+backend/enterprise-attack.json
+backend/models/
+backend/artifacts/
+backend/data/inference_samples.txt
+backend/data/inference_labels.csv
+backend/data/ssh_inference_samples.txt
+backend/data/ueba_inference_results.json
+backend/data/live_honeypot.log
+inference for inseder threat detector/
+notebook 1 result ssh/*.csv
+notebook 1 result ssh/*.keras
+notebook 1 result ssh/*.pkl
+notebook 1 result ssh/*.txt
+notebook 1 result ssh/*.json
+
+# ── Nested Git, Presentations, Archives & Temp Dumps ──────────────────────────
+backend/.git/
+presentation/
+friend_presentation2/
+figma_export/
+presentation_content*.md
+all_files.txt
+clean_files*.txt
+*.zip
+*.tar.gz
+
+# ── Jupyter / Notebooks ───────────────────────────────────────────────────────
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# ── OS & Editor ───────────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+.idea/
+.vscode/settings.json
+.vscode/*.log

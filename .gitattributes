@@ -1,0 +1,15 @@
+# Normalize line endings across platforms
+* text=auto
+
+# Keep shell & Python scripts LF
+*.py text eol=lf
+*.sh text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+
+# Mark binary model shards as binary (not LFS — all <= 4 MB)
+*-shard* binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.ico binary
