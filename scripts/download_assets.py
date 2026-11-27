@@ -60,18 +60,21 @@ HF_ASSETS = [
 ]
 
 
-def download_file(url: str, dest: Path, force: bool = False) -> bool:
+def download_file(urls: list[str], dest: Path, force: bool = False) -> bool:
     if dest.exists() and not force:
         print(f"  [SKIP] {dest.relative_to(ROOT)} (already exists)")
         return True
     dest.parent.mkdir(parents=True, exist_ok=True)
-    print(f"  [GET ] {url} -> {dest.relative_to(ROOT)}")
-    try:
-        urllib.request.urlretrieve(url, dest)
-        return True
-    except Exception as exc:
-        print(f"  [FAIL] {dest.relative_to(ROOT)}: {exc}")
-        return False
+    last_exc = None
+    for url in urls:
+        print(f"  [GET ] {url} -> {dest.relative_to(ROOT)}")
+        try:
+            urllib.request.urlretrieve(url, dest)
+            return True
+        except Exception as exc:
+            last_exc = exc
+    print(f"  [FAIL] {dest.relative_to(ROOT)}: {last_exc}")
+    return False
 
 
 def main() -> int:
@@ -81,8 +84,9 @@ def main() -> int:
     parser.add_argument("--base-url", default=DEFAULT_HF_BASE, help="Base URL for backend assets.")
     args = parser.parse_args()
 
-    all_targets = [(MITRE_URL, BACKEND / "enterprise-attack.json")] + [
-        (f"{args.base_url.rstrip('/')}/{rel}", BACKEND / rel) for rel in HF_ASSETS
+    base = args.base_url.rstrip("/")
+    all_targets = [([MITRE_URL], BACKEND / "enterprise-attack.json")] + [
+        ([f"{base}/backend/{rel}", f"{base}/{rel}"], BACKEND / rel) for rel in HF_ASSETS
     ]
 
     if args.check:
@@ -97,8 +101,8 @@ def main() -> int:
 
     print("Downloading CyberAI ML assets and MITRE ATT&CK knowledge base...")
     ok = True
-    for url, dest in all_targets:
-        if not download_file(url, dest, force=args.force):
+    for urls, dest in all_targets:
+        if not download_file(urls, dest, force=args.force):
             ok = False
 
     return 0 if ok else 1
